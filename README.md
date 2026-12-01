@@ -3,6 +3,18 @@
 Plataforma inteligente de adoção responsável — UniCEUB, Projeto Integrador III.
 Interface responsiva lilás e branca, com dados fictícios de demonstração. Não é uma plataforma de adoção publicada nem uma parceria real com organizações.
 
+## Demonstração para a banca (2–3 minutos)
+
+**Versão simplificada:** abra `docs/index.html` diretamente no Chrome ou Edge, sem instalar dependências, servidor ou banco. O arquivo é autocontido e funciona offline. Caso o GitHub Pages esteja ativado para a branch main e a pasta /docs, o endereço será https://jglimabento.github.io/petconnect/.
+
+1. Clique em **Reiniciar cenário** para começar com os dados iniciais.
+2. Clique em **Demonstrar como adotante** → Encontrar pet → Conhecer Luna → Quero adotar.
+3. Clique em **Preencher com dados fictícios** e envie a candidatura.
+4. Clique em **Demonstrar como ONG** → Candidaturas → Avaliar → Aprovada → Salvar decisão.
+5. Volte por **Demonstrar como adotante** → Minhas solicitações para mostrar a aprovação.
+
+Os dois perfis de demonstração são fictícios. Esta versão usa HTML, CSS, JavaScript e armazenamento local no navegador; não usa o backend nem o MySQL. O código full stack permanece nos diretórios frontend, backend e database, com Docker Compose para execução integrada. Não informe dados pessoais reais.
+
 ## Arquitetura
 
 - **Frontend:** Angular 19, TypeScript (linguagem padrão do Angular, compilada para JavaScript), HTML e CSS. Componentes standalone, formulários Angular e integração REST.
