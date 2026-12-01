@@ -1,0 +1,7 @@
+import {hashPassword} from './domain.js';
+export const demoUsers=()=>[
+{id:'u1',name:'Mariana Demo',email:'adotante@petconnect.demo',role:'adopter',city:'Brasília',password_hash:hashPassword('Demo123!')},
+{id:'u2',name:'Abrigo Esperança (demo)',email:'ong@petconnect.demo',role:'ngo',city:'Brasília',password_hash:hashPassword('Demo123!')}
+];
+const rows=[['p1','Luna','Cachorro','Fêmea','2 anos','Médio','Guará','Vacinada e castrada','Carinhosa, brincalhona e adora passeios. Procura uma família com tempo e atenção.','#f1e7fa','#a36d42'],['p2','Thor','Cachorro','Macho','1 ano','Grande','Asa Norte','Vacinado','Muito alegre e sociável. Gosta de correr e brincar ao ar livre.','#f9eddb','#b76f39'],['p3','Mimi','Gato','Fêmea','6 meses','Pequeno','Taguatinga','Vacinada','Curiosa e tranquila. Se adapta bem a ambientes internos protegidos.','#eee4f9','#d9a14f'],['p4','Mel','Cachorro','Fêmea','3 anos','Pequeno','Guará','Vacinada e castrada','Dócil e companheira. Ama receber carinho e tirar sonecas.','#f8e6e9','#d5a467'],['p5','Nick','Cachorro','Macho','4 anos','Grande','Ceilândia','Vacinado e castrado','Companheiro fiel, com energia para atividades e passeios.','#e4e9f8','#46434b'],['p6','Lili','Gato','Fêmea','1 ano','Pequeno','Asa Sul','Vacinada e castrada','Afetuosa e independente. Precisa de um lar seguro.','#e7f2eb','#a3a0b0']];
+export const demoPets=()=>rows.map(([id,name,species,sex,age,size,region,health,description,color,fur])=>({id,org_id:'u2',name,species,sex,age,size,region,health,description,color,fur,status:'Disponível'}));
