@@ -1,104 +1,182 @@
-# PetConnect • MVP acadêmico full stack
+<div align="center">
 
-Plataforma inteligente de adoção responsável — UniCEUB, Projeto Integrador III.
-Interface responsiva lilás e branca, com dados fictícios de demonstração. Não é uma plataforma de adoção publicada nem uma parceria real com organizações.
+# PetConnect
 
-## Demonstração para a banca (2–3 minutos)
+**Connecting rescued animals with responsible adopters**
 
-**Versão simplificada:** abra `docs/index.html` diretamente no Chrome ou Edge, sem instalar dependências, servidor ou banco. O arquivo é autocontido e funciona offline. Caso o GitHub Pages esteja ativado para a branch main e a pasta /docs, o endereço será https://jglimabento.github.io/petconnect/.
+A full-stack animal adoption MVP designed to simplify pet discovery, adoption applications, and shelter management.
 
-1. Clique em **Reiniciar cenário** para começar com os dados iniciais.
-2. Clique em **Demonstrar como adotante** → Encontrar pet → Conhecer Luna → Quero adotar.
-3. Clique em **Preencher com dados fictícios** e envie a candidatura.
-4. Clique em **Demonstrar como ONG** → Candidaturas → Avaliar → Aprovada → Salvar decisão.
-5. Volte por **Demonstrar como adotante** → Minhas solicitações para mostrar a aprovação.
+![Angular](https://img.shields.io/badge/Angular-19-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-Os dois perfis de demonstração são fictícios. Esta versão usa HTML, CSS, JavaScript e armazenamento local no navegador; não usa o backend nem o MySQL. O código full stack permanece nos diretórios frontend, backend e database, com Docker Compose para execução integrada. Não informe dados pessoais reais.
+[Overview](#overview) · [Architecture](#architecture) · [Getting started](#getting-started) · [Quality engineering](#quality-engineering)
 
-## Arquitetura
+</div>
 
-- **Frontend:** Angular 19, TypeScript (linguagem padrão do Angular, compilada para JavaScript), HTML e CSS. Componentes standalone, formulários Angular e integração REST.
-- **Backend:** Node.js 22, JavaScript ES Modules, API REST HTTP e driver mysql2 com consultas parametrizadas.
-- **Banco:** MySQL 8.4, tabelas relacionais, chaves estrangeiras, restrição de candidatura duplicada, transações para triagem.
-- **Infraestrutura local:** Docker Compose + Nginx (frontend e proxy da API). A porta web é limitada ao computador local.
+---
 
-A solução usa Node.js em vez do Laravel indicado em uma versão anterior do material acadêmico, para seguir a solicitação de backend JavaScript. O frontend não usa localStorage como banco: as contas, pets, favoritos, candidaturas e sessões são gravados no MySQL. O token de sessão fica no sessionStorage do navegador; o servidor armazena apenas seu hash. Senhas são protegidas com scrypt e salt.
+## Overview
 
-## Executar no Windows — opção recomendada
+PetConnect addresses a practical challenge faced by animal welfare organisations: fragmented adoption listings and manual application management.
 
-1. Instale e abra o Docker Desktop (https://www.docker.com/products/docker-desktop/). Confirme que o Docker está em execução e que há internet na primeira inicialização.
-2. Extraia **todo** o ZIP em uma pasta, por exemplo `C:\\PetConnect`.
-3. Clique duas vezes em `INICIAR-WINDOWS.bat`. A primeira inicialização baixa as imagens e dependências e compila o Angular. Aguarde o comando concluir. A duração depende da máquina e da rede.
-4. Acesse **http://localhost:8080**. Não abra o arquivo HTML diretamente: esta versão precisa da API e do banco.
+The platform brings adopters and shelters into a shared workflow, from discovering available animals to submitting, reviewing and tracking adoption applications.
 
-Alternativa no PowerShell, na pasta extraída:
+Developed as a final-year project for the **Systems Analysis and Development programme at UniCEUB, Brazil (2026)**, PetConnect combines software engineering, responsive interface design, relational data modelling and API testing with a social-impact use case.
 
-```powershell
+## Features
+
+| Adopter experience | Shelter management |
+| --- | --- |
+| Account registration and authentication | Role-based dashboard |
+| Search and filter available animals | Create and update animal profiles |
+| Animal profiles and favourites | Review adoption applications |
+| Submit adoption applications | Approve or reject applications |
+| Track application status | Manage animal availability |
+
+The project uses fictional organisations, accounts and animals. It is an academic MVP, not an operating adoption service.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Browser] --> W[Nginx]
+    W --> F[Angular 19]
+    W -->|/api| A[Node.js REST API]
+    A -->|mysql2| D[(MySQL 8.4)]
+```
+
+| Layer | Technologies and responsibilities |
+| --- | --- |
+| Frontend | Angular 19, TypeScript, standalone components, reactive UI, responsive CSS |
+| Backend | Node.js 22, JavaScript ES modules, HTTP REST API, validation and business rules |
+| Persistence | MySQL 8.4, relational schema, foreign keys, uniqueness constraints and transactions |
+| Infrastructure | Docker Compose, Nginx reverse proxy, environment-based database configuration |
+| Testing | Node.js native test runner, HTTP-level tests and a separate integration test script |
+
+### Engineering decisions
+
+- **Role-based access:** separate adopter and shelter workflows, with server-side authorization.
+- **Authentication:** salted scrypt password hashes and server-side hashed session tokens.
+- **Data integrity:** parameterised SQL queries, relational constraints and transactional adoption decisions.
+- **Separation of concerns:** frontend, API, domain logic and persistence are organised independently.
+- **Reproducibility:** Docker Compose defines the local application environment.
+
+## Getting started
+
+### Full-stack application
+
+**Prerequisites:** Git and Docker Desktop (or Docker Engine with Compose). Internet access is required for the initial build.
+
+```bash
+git clone https://github.com/jglimabento/petconnect.git
+cd petconnect
 docker compose up --build -d
 docker compose ps
 ```
 
-Para diagnosticar: `docker compose logs -f db api web`. Se a porta 8080 estiver em uso, troque `127.0.0.1:8080:80` para `127.0.0.1:8081:80` em `compose.yaml` e abra `http://localhost:8081`.
+Open **http://localhost:8080**.
 
-Para parar sem perder dados: `docker compose down` ou `PARAR-WINDOWS.bat`.
-Para **apagar todos os dados de demonstração** e reiniciar a base (destrutivo, use só neste projeto): `docker compose down -v`, seguido de `docker compose up -d`. O schema e os dados iniciais são recriados.
+On Windows, `INICIAR-WINDOWS.bat` provides an alternative startup command.
 
-## Executar sem Docker (Node.js 22 e MySQL 8 instalados)
+View service logs:
 
-1. Crie o banco e o usuário de desenvolvimento no cliente MySQL, usando uma conta administrativa:
-
-```sql
-CREATE DATABASE petconnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'petconnect'@'localhost' IDENTIFIED BY 'petconnect_dev';
-GRANT ALL PRIVILEGES ON petconnect.* TO 'petconnect'@'localhost';
+```bash
+docker compose logs -f db api web
 ```
 
-2. Execute o script `database/schema.sql` no banco `petconnect` (MySQL Workbench ou cliente CLI).
-3. Em um terminal: `cd backend`, `npm install`, `npm start`. O backend usa, por padrão, `127.0.0.1:3306`, banco `petconnect`, usuário `petconnect` e senha `petconnect_dev`. Altere por variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` quando necessário.
-4. Em outro terminal: `cd frontend`, `npm install`, `npm start`. Abra `http://localhost:4200`. O proxy de desenvolvimento redireciona `/api` ao servidor na porta 3000.
+Stop the application while preserving the database:
 
-## Contas de demonstração
-
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Adotante | adotante@petconnect.demo | Demo123! |
-| ONG | ong@petconnect.demo | Demo123! |
-
-A tela de login também contém dois botões rápidos. Todos os animais e a ONG são fictícios. Não insira dados pessoais reais. As credenciais e configurações padrão destinam-se exclusivamente ao ambiente local.
-
-## Roteiro de demonstração (2–3 minutos)
-
-1. Entre como adotante; abra **Encontrar pet** e filtre por espécie e região.
-2. Abra Luna, favorite o perfil e clique em **Quero adotar**. Preencha a moradia, experiência e motivação. Mostre a candidatura pendente.
-3. Saia e entre como ONG. Mostre o dashboard, a lista de animais e as candidaturas. Abra a candidatura de Luna, selecione **Aprovada** e escreva um retorno.
-4. Saia, entre novamente como adotante e mostre a aprovação. Luna deixa de estar disponível no catálogo. Isso demonstra o fluxo de atualização compartilhada no banco.
-5. Se houver tempo, cadastre ou edite um animal pelo painel da ONG.
-
-## Testes e status da validação
-
-Execute `npm test` na pasta `backend`. Os testes são escritos com `node:test` e usam o servidor HTTP real com um repositório em memória, sem depender de bibliotecas instaladas. Exercitam autenticação, autorização, favoritos, validação, duplicidade, candidatura, aprovação, cadastro/edição, isolamento de organizações e logout. Consulte `TESTES.txt`.
-
-A compilação Angular e a integração com MySQL/Docker **não foram executadas no ambiente de criação** por indisponibilidade de acesso ao registro npm e do servidor MySQL/Docker. Portanto, execute e valide os fluxos no seu computador antes da apresentação. O teste HTTP simulado não comprova o funcionamento da integração real com MySQL. Não há garantia de ausência absoluta de bugs.
-
-Após iniciar o sistema, execute `node testar-integracao.mjs` na raiz do projeto (Node 22 instalado). Este teste usa a API real na porta 8080 e cria duas contas e um pet fictícios de teste, valida criação, candidatura, aprovação e isolamento. Os dados permanecem no banco; pode resetar a base de demonstração depois. Para uma instalação sem Docker, use `node testar-integracao.mjs http://localhost:3000/api`.
-
-## Organização dos arquivos
-
-```
-frontend/              Projeto Angular: componente, template, CSS e proxy
-backend/src/           API REST, validações, autenticação e repositório MySQL
-backend/test/          Testes HTTP com repositório em memória
-database/schema.sql    Estrutura relacional
-compose.yaml           Orquestração do ambiente
-INICIAR-WINDOWS.bat    Inicialização local
+```bash
+docker compose down
 ```
 
-## Publicação e demonstração online
+### Demo accounts
 
-O repositório contém o código full stack e uma demonstração estática separada em `docs/index.html`. Para servir a demonstração com GitHub Pages, selecione Settings → Pages → Deploy from a branch → main → /docs → Save. O endereço previsto após a implantação bem-sucedida é `https://jglimabento.github.io/petconnect/`. A demonstração estática usa armazenamento do navegador e NÃO usa Angular, API ou MySQL. Não insira dados reais.
+| Role | Email | Password |
+| --- | --- | --- |
+| Adopter | adotante@petconnect.demo | Demo123! |
+| Shelter | ong@petconnect.demo | Demo123! |
 
-A aplicação full stack exige hospedagem com Node.js e MySQL. GitHub Pages não executa esses serviços. Use Docker Compose localmente até que a hospedagem integrada esteja configurada e validada. A primeira inicialização exige acesso à internet. As senhas padrão e o seed são exclusivos para demonstração; altere e desative o seed antes de produção.
+These are intentionally public, fictional credentials for local development and demonstrations only. Do not enter real personal data.
 
-## Limites do MVP
+### Lightweight interactive demo
 
-Sem upload de fotos reais, e-mail, chat, pagamentos, verificação documental de ONGs, algoritmo de recomendação ou implantação pública. O cadastro de ONG é livre para fins acadêmicos. Antes de produção, seriam necessárias validação de ONGs, revisão de segurança e LGPD, TLS, gestão de segredos, limitação de requisições e testes de integração e E2E reais.
+A self-contained browser demo is available in [`docs/index.html`](docs/index.html). Open it locally in a modern browser to explore the adoption journey without installing dependencies.
+
+The lightweight demo uses HTML, CSS, JavaScript and browser storage. It is separate from the Angular/Node.js/MySQL implementation and does not connect to a real database.
+
+## Quality engineering
+
+Testing focuses on the adoption lifecycle, authentication and authorization boundaries, and business-rule enforcement.
+
+| Test coverage | Approach |
+| --- | --- |
+| Authentication | Password hashing, verification, session handling |
+| Input validation | Animal data and request validation |
+| Authorization | Role-based access and shelter isolation |
+| Adoption lifecycle | Application creation, duplicate prevention, approval and availability updates |
+| Additional workflows | Favourites, animal creation and editing, logout |
+
+Run the automated API tests:
+
+```bash
+cd backend
+npm test
+```
+
+**Recorded result:** 3 automated tests passed, with 0 failures. See [TESTES.txt](TESTES.txt) for the recorded execution output. These tests use a real HTTP server with an in-memory repository rather than MySQL.
+
+Once the full-stack services are running, execute the integration test from the project root (Node.js 22 required):
+
+```bash
+node testar-integracao.mjs
+```
+
+This script exercises the running API and creates fictional test records. The Angular production build and live MySQL integration remain pending independent execution and verification.
+
+## Repository structure
+
+```text
+petconnect/
+├── frontend/              Angular application
+├── backend/
+│   ├── src/               REST API, domain logic and MySQL repository
+│   └── test/              Automated HTTP tests
+├── database/
+│   └── schema.sql         Relational database schema
+├── docs/                  Standalone interactive demo
+├── compose.yaml           Local infrastructure
+├── testar-integracao.mjs  Integration test script
+└── TESTES.txt             Recorded test results
+```
+
+## Project status and roadmap
+
+PetConnect is an academic MVP with full-stack source code and a standalone interactive prototype. The next engineering milestones are:
+
+- Verify the production Angular build and MySQL integration.
+- Extend browser-level end-to-end testing and establish CI.
+- Add secure image storage, shelter verification and accessibility checks.
+- Harden deployment configuration, privacy controls and rate limiting before public operation.
+- Validate the adoption workflow with real animal welfare organisations.
+
+No production deployment or real-world shelter partnership is claimed.
+
+## Author
+
+**João Guilherme Lima Bento**
+
+Software Quality Assurance · Test Automation · Full-Stack Development
+
+[GitHub profile](https://github.com/jglimabento)
+
+---
+
+<div align="center">
+
+**Technology with a purpose — supporting responsible animal adoption.**
+
+</div>
