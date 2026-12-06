@@ -14,15 +14,11 @@ A full-stack animal adoption MVP designed to simplify pet discovery, adoption ap
 
 [Overview](#overview) · [Architecture](#architecture) · [Getting started](#getting-started) · [Quality engineering](#quality-engineering)
 
-**[Guia de avaliação do MVP (Português)](AVALIACAO.md)** · **[Open the interactive MVP](https://jglimabento.github.io/petconnect/)**
+**[Open the interactive MVP](https://jglimabento.github.io/petconnect/)**
 
 </div>
 
 ---
-
-## Final academic delivery
-
-The interactive MVP in `docs/index.html` contains the final adoption workflow. See [the assessment guide](AVALIACAO.md) for the acceptance scenario and requirements, and [QA evidence](qa/README.md) for reproducible browser and API checks. If GitHub Pages is unavailable, download `docs/index.html` and open it directly in a modern browser.
 
 ## Overview
 
@@ -157,7 +153,6 @@ petconnect/
 │   └── schema.sql         Relational database schema
 ├── docs/                  Standalone interactive MVP
 ├── qa/                    Browser tests and recorded checks
-├── AVALIACAO.md           Portuguese assessment guide
 ├── compose.yaml           Local infrastructure
 ├── testar-integracao.mjs  Integration test script
 └── TESTES.txt             Recorded test results
