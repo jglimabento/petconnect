@@ -14,9 +14,15 @@ A full-stack animal adoption MVP designed to simplify pet discovery, adoption ap
 
 [Overview](#overview) · [Architecture](#architecture) · [Getting started](#getting-started) · [Quality engineering](#quality-engineering)
 
+**[Guia de avaliação do MVP (Português)](AVALIACAO.md)** · **[Open the interactive MVP](https://jglimabento.github.io/petconnect/)**
+
 </div>
 
 ---
+
+## Final academic delivery
+
+The interactive MVP in `docs/index.html` contains the final adoption workflow. See [the assessment guide](AVALIACAO.md) for the acceptance scenario and requirements, and [QA evidence](qa/README.md) for reproducible browser and API checks. If GitHub Pages is unavailable, download `docs/index.html` and open it directly in a modern browser.
 
 ## Overview
 
@@ -120,6 +126,8 @@ Testing focuses on the adoption lifecycle, authentication and authorization boun
 | Adoption lifecycle | Application creation, duplicate prevention, approval and availability updates |
 | Additional workflows | Favourites, animal creation and editing, logout |
 
+The final standalone MVP passed 13 groups of browser-level checks with Playwright/Chromium, using simulated browser storage. The checks include status history, duplicate prevention, concurrent application closure and preventing a pet with an approved application from being returned to the catalogue. See [QA results](qa/resultados.txt).
+
 Run the automated API tests:
 
 ```bash
@@ -147,7 +155,9 @@ petconnect/
 │   └── test/              Automated HTTP tests
 ├── database/
 │   └── schema.sql         Relational database schema
-├── docs/                  Standalone interactive demo
+├── docs/                  Standalone interactive MVP
+├── qa/                    Browser tests and recorded checks
+├── AVALIACAO.md           Portuguese assessment guide
 ├── compose.yaml           Local infrastructure
 ├── testar-integracao.mjs  Integration test script
 └── TESTES.txt             Recorded test results
