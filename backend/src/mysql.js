@@ -20,7 +20,22 @@ export function createRepository(config){
  getPet:id=>first(`${petSelect} WHERE p.id=?`,[id]),
  orgPets:id=>q(`${petSelect} WHERE p.org_id=? ORDER BY p.name`,[id]),
  async addPet(p){await insert('pets',p);return repo.getPet(p.id)},
- async editPet(id,org,p){const keys=Object.keys(p);const r=await q(`UPDATE pets SET ${keys.map(k=>`${k}=?`).join(',')} WHERE id=? AND org_id=?`,[...Object.values(p),id,org]);if(!r.affectedRows)throw new HttpError(404,'Animal não encontrado.');return repo.getPet(id)},
+ async editPet(id,org,p){
+  const c=await pool.getConnection();
+  try{
+   await c.beginTransaction();
+   const [[animal]]=await c.execute('SELECT id FROM pets WHERE id=? AND org_id=? FOR UPDATE',[id,org]);
+   if(!animal)throw new HttpError(404,'Animal não encontrado.');
+   if(p.status==='Disponível'){
+    const [[approved]]=await c.execute("SELECT id FROM applications WHERE pet_id=? AND status='Aprovada' LIMIT 1",[id]);
+    if(approved)throw new HttpError(409,'Animal com candidatura aprovada não pode voltar ao catálogo.');
+   }
+   const keys=Object.keys(p);
+   await c.execute(`UPDATE pets SET ${keys.map(k=>`${k}=?`).join(',')} WHERE id=? AND org_id=?`,[...Object.values(p),id,org]);
+   await c.commit();
+  }catch(e){await c.rollback();throw e}finally{c.release()}
+  return repo.getPet(id);
+ },
  favorites:id=>q(`SELECT p.*,u.name AS org_name FROM favorites f JOIN pets p ON p.id=f.pet_id JOIN users u ON u.id=p.org_id WHERE f.user_id=? ORDER BY p.name`,[id]),
  async favorite(id,pid,on){if(on){if(!await repo.getPet(pid))throw new HttpError(404,'Animal não encontrado.');await q('INSERT IGNORE INTO favorites(user_id,pet_id) VALUES (?,?)',[id,pid]);}else await q('DELETE FROM favorites WHERE user_id=? AND pet_id=?',[id,pid]);},
  applications:(id,role)=>q(`${appSelect} WHERE ${role==='ngo'?'p.org_id':'a.user_id'}=? ORDER BY a.created_at DESC`,[id]),
