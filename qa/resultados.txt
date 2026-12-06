@@ -1,0 +1,13 @@
+1. Home renderizada
+2. Busca sem acento e ordenação
+3. Favorito e candidatura
+4. Triagem, aprovação e bloqueio de reabertura
+5. Disponibilidade consistente
+6. Histórico e retorno da ONG
+7. Responsividade 390px
+8. Nenhum erro JavaScript não tratado
+9. Prevenção de candidatura duplicada
+10. Cadastro de novo adotante e candidatura concorrente
+11. Rejeição automática de candidatura concorrente
+12. Cadastro e edição de animal
+13. Restauração do estado com armazenamento simulado
